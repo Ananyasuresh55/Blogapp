@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCEAN vibes by TemplateMo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro&display=swap" rel="stylesheet"> <!-- https://fonts.google.com/ -->
+    <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}"> <!-- https://fontawesome.com/ -->
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}"> 
+    <link rel="stylesheet" href="{% static 'css/templatemo-ocean-vibes.css' %}"> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!--
+    
+TemplateMo 554 Ocean Vibes
+
+https://templatemo.com/tm-554-ocean-vibes
+
+-->
+</head>
+<body>
+    <body>
+    <!-- Header with Navbar -->
+    <header class="tm-site-header">
+        <h1 class="tm-mt-0 tm-mb-15">
+            <span class="tm-color-primary">MY</span>
+            <span class="tm-color-gray-2">BLOG</span>
+        </h1>
+
+        <!-- Navbar Links -->
+        {% if user.is_authenticated %}
+        <div class="d-flex align-items-center">
+            <span class="tm-tagline tm-color-light-gray me-3">Welcome {{ user.username }}</span>
+            <a href="{% url 'post_create' %}" class="btn btn-primary btn-sm me-2">Add Post</a>
+            <a href="{% url 'profile' %}" class="btn btn-secondary btn-sm me-2">Profile</a>
+            <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+        {% else %}
+            <div>
+                <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm me-2">Login</a>
+                <a href="{% url 'register' %}" class="btn btn-outline-light btn-sm">Register</a>
+            </div>
+        {% endif %}
+    </header>
+
+
+    <!-- Video banner -->
+    <div id="tm-video-container">
+        <video autoplay muted loop id="tm-video">
+            <source src="{% static 'video/ocean-sea-wave-video.mp4' %}" type="video/mp4">
+        </video>
+        <i id="tm-video-control-button" class="fas fa-pause"></i>
+    </div>
+    {% block content %}
+   
+        
+                        
+    {% endblock %}
+
+    
+    <script src="{% static 'js/jquery-3.4.1.min.js' %}"></script>
+    <script src="{% static 'js/imagesloaded.pkgd.min.js' %}"></script>
+    <script src="{% static 'isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'jquery.magnific-popup.min.js' %}"></script>    
+    <script src="{% static 'templatemo-script.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog App</title>
+</head>
+<body>
+
+<h1>My Blog</h1>
+
+{% if user.is_authenticated %}
+    Welcome {{ user.username }} |
+    <a href="{% url 'post_create' %}">Add Post</a>
+{% else %}
+    <p>Please login to create posts or comments</p>
+{% endif %}
+
+<hr>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

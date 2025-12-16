@@ -1,0 +1,38 @@
+{% extends 'index.html' %}
+
+{% block content %}
+
+<form method="get">
+    <input type="text" name="q" placeholder="Search..." value="{{ q }}">
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+{% for post in posts %}
+    <h2>
+        <a href="{% url 'post_detail' post.id %}">
+            {{ post.title }}
+        </a>
+    </h2>
+    <p>By {{ post.author }} | {{ post.created_at }}</p>
+    <p>{{ post.content|truncatewords:20 }}</p>
+    <hr>
+{% empty %}
+    <p>No posts found.</p>
+{% endfor %}
+
+<!-- Pagination -->
+<div>
+    {% if posts.has_previous %}
+        <a href="?page={{ posts.previous_page_number }}&q={{ q }}">Previous</a>
+    {% endif %}
+
+    Page {{ posts.number }} of {{ posts.paginator.num_pages }}
+
+    {% if posts.has_next %}
+        <a href="?page={{ posts.next_page_number }}&q={{ q }}">Next</a>
+    {% endif %}
+</div>
+
+{% endblock %}
